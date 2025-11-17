@@ -1,0 +1,65 @@
+<style>
+/* ===== PROFE GATO — Soho Dark (jerarquía + buscador) ===== */
+
+/* --- Jerarquía en PORTADA e INDIVIDUAL --- */
+:root{ --pg-muted:#b9b9b9; --pg-accent:#ff5757; }
+
+body.index-view .main-content,
+body.home-view  .main-content{ max-width:1100px; margin:0 auto; }
+
+/* Títulos fuertes, subtítulos/snippets con menor énfasis */
+.post-title, h1.post-title { font-weight:800; line-height:1.18; letter-spacing:.2px; }
+.post-snippet, .snippet-item, .post-summary { color:#d9d9d9; }
+
+/* Metadatos con “menor peso”: etiquetas, fecha, autor, lectura */
+.post-meta, .post-footer, .post-labels, .labels, .byline, .timestamp, .author, .reading-time {
+  color: var(--pg-muted) !important;
+  font-size: .92rem !important;
+  letter-spacing: .1px;
+}
+
+/* Si usas un span/píldora para “X min de lectura”, que se vea discreto */
+.reading-time, .readtime, .rt, .min-read {
+  border:1px solid rgba(255,255,255,.15);
+  border-radius:999px; padding:.08em .6em; margin-left:.4em;
+  color:var(--pg-muted); font-weight:600; font-size:.86rem;
+}
+
+/* Espaciado entre título y metadatos */
+.item-view .post-title { margin-bottom:.35em; }
+.item-view .post-meta, .item-view .post-labels { margin-top:.25em; }
+
+/* --- Buscador integrado en el header (derecha) --- */
+#pg-search {
+  position:absolute; right:16px; top:50%; transform:translateY(-50%);
+  display:flex; align-items:center; gap:8px; z-index:1000;
+}
+#pg-search .pg-icon {
+  width:18px; height:18px; opacity:.9; flex:0 0 18px;
+}
+#pg-search form {
+  display:flex; align-items:center; gap:8px;
+  background:#121212; border:1px solid rgba(255,255,255,.15);
+  border-radius:999px; padding:6px 10px; transition: border-color .2s ease;
+}
+#pg-search form:focus-within { border-color: var(--pg-accent); }
+#pg-search input[type="search"]{
+  background:transparent; color:#fff; border:none; outline:0;
+  font:500 14px/1.2 system-ui,-apple-system,Segoe UI,Roboto,Arial;
+  width:14ch; transition: width .2s ease;
+}
+#pg-search input[type="search"]::placeholder{ color:#8d8d8d; }
+#pg-search button{
+  background:#1b1b1b; color:#fff; border:1px solid rgba(255,255,255,.15);
+  border-radius:999px; padding:4px 10px; font:600 12px/1 system-ui,-apple-system,Segoe UI,Roboto,Arial;
+  cursor:pointer;
+}
+#pg-search button:hover{ border-color: var(--pg-accent); }
+
+/* Compactar en móvil; convertir en icono que expande el campo */
+@media (max-width: 768px){
+  #pg-search{ right:10px; }
+  #pg-search input[type="search"]{ width:0; padding:0; opacity:0; }
+  #pg-search form.pg-open input[type="search"]{ width:12ch; padding:0; opacity:1; }
+}
+</style>

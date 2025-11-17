@@ -1,0 +1,151 @@
+<b:if cond='data:blog.pageType == &quot;item&quot;'>
+  <script type='text/javascript'>
+  //<![CDATA[
+    document.addEventListener("DOMContentLoaded", function () {
+      // 1. Diccionario palabra → URL
+      var autoLinks = [
+        {
+          word: "Koselleck",
+          url: "https://gatoprofe.blogspot.com/1970/02/reinhart-koselleck.html"
+        },
+        {
+          word: "Arendt",
+          url: "https://gatoprofe.blogspot.com/1970/02/hannah-arendt.htmll"
+        },
+        {
+          word: "Zizek",
+          url: "https://gatoprofe.blogspot.com/1970/02/slavoj-zizek.html"
+        },
+        {
+          word: "Harvey",
+          url: "https://gatoprofe.blogspot.com/1970/02/david-harvey.html"
+        },
+        {
+          word: "siglo XX",
+          url: "https://gatoprofe.blogspot.com/1970/02/siglo-xx.html"
+        },
+        {
+          word: "Siglo XX",
+          url: "https://gatoprofe.blogspot.com/1970/02/siglo-xx.html"
+        },
+        {
+          word: "siglo XXI",
+          url: "https://gatoprofe.blogspot.com/1970/02/siglo-xxi.html"
+        },    
+        {
+          word: "Siglo XXI",
+          url: "https://gatoprofe.blogspot.com/1970/02/siglo-xxi.html"
+        },    
+        {
+          word: "Historia Conceptual",
+          url: "https://gatoprofe.blogspot.com/1970/02/historia-conceptual.html"
+        }, 
+        {
+          word: "Filosofía de la Historia",
+          url: "https://gatoprofe.blogspot.com/1970/02/filosofia-de-la-historia.html"
+        },
+        {
+          word: "Historia de la Filosofía",
+          url: "https://gatoprofe.blogspot.com/1970/02/historia-de-la-filosofia.html"
+        },
+        {
+          word: "modernidad",
+          url: "https://gatoprofe.blogspot.com/1970/02/modernidad.html"
+        },
+        {
+          word: "siglo XVII",
+          url: "https://gatoprofe.blogspot.com/1970/02/siglo-xvii.html"
+        },
+        {
+          word: "absolutismo",
+          url: "https://gatoprofe.blogspot.com/1970/02/absolutismo.html"
+        },
+        {
+          word: "ilustración",
+          url: "https://gatoprofe.blogspot.com/1970/02/la-ilustracion.html"
+        },
+        {
+          word: "Ilustración",
+          url: "https://gatoprofe.blogspot.com/1970/02/la-ilustracion.html"
+        },
+        {
+          word: "Absolutismo",
+          url: "https://gatoprofe.blogspot.com/1970/02/absolutismo.html"
+        },
+        {
+          word: "reforma protestante",
+          url: "https://gatoprofe.blogspot.com/1970/02/reforma-protestante.html"
+        },
+        {
+          word: "Reforma Protestante",
+          url: "https://gatoprofe.blogspot.com/1970/02/reforma-protestante.html"
+        },
+
+
+
+
+        
+        {
+          word: "siglo XX",
+          url: "https://gatoprofe.blogspot.com/1970/02/siglo-xx.html"
+        },
+        {
+          word: "siglo XXI",
+          url: "https://gatoprofe.blogspot.com/1970/02/siglo-xxi.html"
+        },    
+        {
+          word: "Historia Conceptual",
+          url: "https://gatoprofe.blogspot.com/1970/02/historia-conceptual.html"
+        }, 
+        {
+          word: "Filosofía de la Historia",
+          url: "https://gatoprofe.blogspot.com/1970/02/filosofia-de-la-historia.html"
+        },
+        {
+          word: "Historia de la Filosofía",
+          url: "https://gatoprofe.blogspot.com/1970/02/historia-de-la-filosofia.html"
+        },
+        {
+          word: "modernidad",
+          url: "https://gatoprofe.blogspot.com/1970/02/modernidad.html"
+        },
+        {
+          word: "siglo XVII",
+          url: "https://gatoprofe.blogspot.com/1970/02/siglo-xvii.html"
+        },
+        {
+          word: "Absolutismo",
+          url: "https://gatoprofe.blogspot.com/1970/02/absolutismo.html"
+        },        
+      ];
+
+      // 2. Trabajar sólo dentro del cuerpo de las entradas
+      var postBodies = document.querySelectorAll(".post-body");
+
+      postBodies.forEach(function (post) {
+        // Dentro de cada entrada, sólo tocar <p> y <li>, no los <h2>, <h3>, etc.
+        var targets = post.querySelectorAll("p, li");
+
+        targets.forEach(function (el) {
+          var html = el.innerHTML;
+
+          autoLinks.forEach(function (item) {
+            // Busca la palabra suelta (no dentro de otra palabra)
+            var pattern = new RegExp("\\b" + item.word + "\\b", "g");
+
+            var replacement =
+              '<a href="' + item.url +
+              '" target="_blank" rel="noopener noreferrer">' +
+              item.word +
+              '</a>';
+
+            html = html.replace(pattern, replacement);
+          });
+
+          el.innerHTML = html;
+        });
+      });
+    });
+  //]]>
+  </script>
+</b:if>

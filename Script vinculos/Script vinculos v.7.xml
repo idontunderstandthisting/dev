@@ -1,0 +1,439 @@
+<b:if cond='data:blog.pageType == &quot;item&quot; or data:blog.pageType == &quot;static_page&quot;'>
+  <script type='text/javascript'>
+  //<![CDATA[
+
+  // ========== CONFIGURACIÓN GENERAL ==========
+var autoLinkConfig = {
+  ignoreQuoted: true,
+  ignoreInsideBoldItalic: true,
+  ignoreInsideItalic: true,
+  ignoreSelectors: [".no-autolink"],
+  enableTooltips: true,
+  glossaryEnabled: true,
+  glossaryContainerId: "glosario-auto",
+  firstOccurrenceOnlyPerWord: false
+};
+
+// ========== DICCIONARIO DE CONCEPTOS ==========
+var autoLinks = [
+  {
+    key: "Koselleck",
+    group: "autor",
+    words: ["Koselleck", "Reinhart Koselleck"],
+    url: "https://gatoprofe.blogspot.com/1970/02/reinhart-koselleck.html",
+    tooltip: "Reinhart Koselleck, historiador alemán clave en la historia de los conceptos."
+  },
+  {
+    key: "Absolutismo",
+    group: "concepto",
+    words: ["Absolutismo", "Estado absolutista", "Estados absolutistas", "Estado Absolutista", "Estados Absolutistas", "absolutismo"],
+    url: "https://gatoprofe.blogspot.com/1970/02/absolutismo.html",
+    tooltip: "Régimen político de concentración del poder en la figura del monarca."
+  },
+  {
+    key: "Arendt",
+    group: "autor",
+    words: ["Arendt", "Hannah Arendt"],
+    url: "https://gatoprofe.blogspot.com/1970/02/hannah-arendt.html",
+    tooltip: "En construcción"
+  },
+  {
+    key: "Zizek",
+    group: "autor",
+    words: ["Zizek", "Slavoj Zizek"],
+    url: "https://gatoprofe.blogspot.com/1970/02/slavoj-zizek.html",
+    tooltip: "En construcción"
+  },
+  {
+    key: "Harvey",
+    group: "autor",
+    words: ["Harvey", "David Harvey"],
+    url: "https://gatoprofe.blogspot.com/1970/02/david-harvey.html",
+    tooltip: "En construcción"
+  },
+  {
+    key: "ReformaProtestante",
+    group: "otros",
+    words: ["Reforma Protestante", "reforma protestante"],
+    url: "https://gatoprofe.blogspot.com/1970/02/reforma-protestante.html",
+    tooltip: "En construcción"
+  },
+  {
+    key: "EdadMedia",
+    group: "otros",
+    words: ["Edad Media", "Época Medieval", "Medioevo"],
+    url: "https://gatoprofe.blogspot.com/1970/02/edad-media.html",
+    tooltip: "En construcción"
+  },
+  {
+    key: "Maquiavelo",
+    group: "autor",
+    words: ["Maquiavelo", "Nicolás Maquiavelo", "Niccolò di Bernardo dei Machiavelli", "Niccolò di Machiavelli"],
+    url: "https://gatoprofe.blogspot.com/1970/02/maquiavelo.html",
+    tooltip: "En construcción"
+  },
+  {
+    key: "RazónEstado",
+    group: "concepto",
+    words: ["Razón de Estado", "razón de Estado"],
+    url: "https://gatoprofe.blogspot.com/1970/02/razon-de-estado.html",
+    tooltip: "En construcción"
+  },
+  {
+    key: "Ilustración",
+    group: "concepto",
+    words: ["Ilustración", "ilustración", "movimiento ilustrado", "La ilustración", "La Ilustración"],
+    url: "https://gatoprofe.blogspot.com/1970/02/la-ilustracion.html",
+    tooltip: "En construcción"
+  },
+  {
+    key: "Secular",
+    group: "concepto",
+    words: ["Secular", "secular", "secularización"],
+    url: "https://gatoprofe.blogspot.com/1970/02/secular.html",
+    tooltip: "En construcción"
+  },
+  {
+    key: "Hobbes",
+    group: "autor",
+    words: ["Hobbes", "Thomas Hobbes"],
+    url: "https://gatoprofe.blogspot.com/1970/02/thomas-hobbes.html",
+    tooltip: "En construcción"
+  },
+  {
+    key: "EstadoNaturaleza",
+    group: "concepto",
+    words: ["Estado de Naturaleza", "estado de naturaleza"],
+    url: "https://gatoprofe.blogspot.com/1970/02/estado-de-naturaleza.html",
+    tooltip: "En construcción"
+  },
+  {
+    key: "Leviatán",
+    group: "concepto",
+    words: ["Leviatán"],
+    url: "https://gatoprofe.blogspot.com/1970/02/leviatan.html",
+    tooltip: "En construcción"
+  },
+  {
+    key: "Revolución",
+    group: "concepto",
+    words: ["Revolución", "revolución"],
+    url: "https://gatoprofe.blogspot.com/1970/02/revolucion.html",
+    tooltip: "En construcción"
+  },
+  {
+    key: "RevoluciónAmericana",
+    group: "otros",
+    words: ["Revolución Americana", "revolución americana", "La Revolución Americana", "La Revolución americana", "la Revolución Americana"],
+    url: "https://gatoprofe.blogspot.com/1970/02/revolucion-americana.html",
+    tooltip: "En construcción"
+  },
+  {
+    key: "RevoluciónFrancesa",
+    group: "otros",
+    words: ["la Revolución Francesa", "la revolución francesa", "La Revolución Francesa", "La Revolución francesa", "Revolución Francesa", "revolución francesa"],
+    url: "https://gatoprofe.blogspot.com/1970/02/revolucion-francesa.html",
+    tooltip: "En construcción"
+  },
+  {
+    key: "Modernidad",
+    group: "concepto",
+    words: ["Modernidad", "modernidad"],
+    url: "https://gatoprofe.blogspot.com/1970/02/modernidad.html",
+    tooltip: "En construcción"
+  },
+  {
+    key: "Posodernidad",
+    group: "concepto",
+    words: ["Posmodernidad", "posmodernidad"],
+    url: "https://gatoprofe.blogspot.com/1970/02/posmodernidad.html",
+    tooltip: "En construcción"
+  },
+  {
+    key: "Hegel",
+    group: "autor",
+    words: ["Hegel", "Georg Wilhelm Friedrich Hegel"],
+    url: "https://gatoprofe.blogspot.com/1970/02/georg-wilhelm-friedrich-hegel.html",
+    tooltip: "Simplemente un demente kl"
+  },
+  {
+    key: "Marx",
+    group: "autor",
+    words: ["Marx", "Karl Marx", "Carlos Marx"],
+    url: "https://gatoprofe.blogspot.com/1970/02/karl-marx.html",
+    tooltip: "En construcción"
+  },
+  {
+    key: "Antigüedad",
+    group: "otros",
+    words: ["Antigüedad", "Época Antigua", "Edad Antigua"],
+    url: "https://gatoprofe.blogspot.com/1970/02/la-antiguedad.html",
+    tooltip: "En construcción"
+  },
+  {
+    key: "Locke",
+    group: "autor",
+    words: ["Locke", "John Locke"],
+    url: "https://gatoprofe.blogspot.com/1970/02/john-locke.html",
+    tooltip: "En construcción"
+  },
+  {
+    key: "AdamSmith",
+    group: "autor",
+    words: ["Adam Smith"],
+    url: "https://gatoprofe.blogspot.com/1970/02/adam-smith.html",
+    tooltip: "En construcción"
+  },
+  {
+    key: "Frankl",
+    group: "autor",
+    words: ["Frankl", "Viktor Frankl"],
+    url: "https://gatoprofe.blogspot.com/1970/02/viktor-frankl.html",
+    tooltip: "En construcción"
+  }
+
+
+  // sigue añadiendo más objetos { key, group, words, url, tooltip } SIN coma al final del último
+];
+
+// ========== DEFINICIÓN DE GRUPOS PARA EL GLOSARIO ==========
+var glossaryGroupsDefinition = [
+  { id: "autor",     label: "Autores" },
+  { id: "concepto",  label: "Conceptos" },
+  { id: "obra",      label: "Obras" },
+  { id: "corriente", label: "Corrientes" },
+  { id: "otros",     label: "Otros" }
+];
+
+    // ========== FUNCIONES AUXILIARES ==========
+
+    function escapeRegExp(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function isQuoted(index, word, text) {
+      if (!autoLinkConfig.ignoreQuoted) return false;
+      var start = index;
+      var end = index + word.length - 1;
+      var before = text[start - 1] || "";
+      var after = text[end + 1] || "";
+
+      var quotes = '"\u201C\u201D\u00AB\u00BB'; // " “ ” « »
+      return quotes.indexOf(before) !== -1 && quotes.indexOf(after) !== -1;
+    }
+
+    function isInsideIgnoredSelector(el) {
+      if (!autoLinkConfig.ignoreSelectors || !el.closest) return false;
+      for (var i = 0; i < autoLinkConfig.ignoreSelectors.length; i++) {
+        if (el.closest(autoLinkConfig.ignoreSelectors[i])) return true;
+      }
+      return false;
+    }
+
+function buildGlossary() {
+  if (!autoLinkConfig.glossaryEnabled) return;
+
+  var container = document.getElementById(autoLinkConfig.glossaryContainerId);
+  if (!container) return;
+
+  // Agrupar elementos por group
+  var groups = {};
+  autoLinks.forEach(function(item) {
+    var g = item.group || "otros";
+    if (!groups[g]) groups[g] = [];
+    groups[g].push(item);
+  });
+
+  // Limpiar contenedor
+  container.innerHTML = "";
+
+  // Recorrer definición de grupos en el orden deseado
+  glossaryGroupsDefinition.forEach(function(def) {
+    var items = groups[def.id];
+    if (!items || !items.length) return;
+
+    // Orden alfabético dentro de cada grupo por la primera palabra
+    items.sort(function(a, b) {
+      return a.words[0].localeCompare(b.words[0]);
+    });
+
+    // Sección del grupo
+    var section = document.createElement("section");
+    section.className = "glossary-section glossary-section-" + def.id;
+
+    var h3 = document.createElement("h3");
+    h3.textContent = def.label;
+    section.appendChild(h3);
+
+    var dl = document.createElement("dl");
+
+    items.forEach(function(item) {
+      var dt = document.createElement("dt");
+      var label = item.words[0] || "";
+      dt.textContent = label.charAt(0).toUpperCase() + label.slice(1);
+
+      var dd = document.createElement("dd");
+      var tooltipText = item.tooltip || ("Entrada relacionada: " + label + " (en construcción).");
+
+      var link = document.createElement("a");
+      link.href = item.url;
+      link.textContent = "Ver entrada";
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+
+      dd.textContent = tooltipText + " ";
+      dd.appendChild(link);
+
+      dl.appendChild(dt);
+      dl.appendChild(dd);
+    });
+
+    section.appendChild(dl);
+    container.appendChild(section);
+  });
+}
+
+
+
+    // ========== LÓGICA PRINCIPAL DE AUTO-ENLACE ==========
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+      var usedWords = {}; // para firstOccurrenceOnlyPerWord
+
+      // 1) Generar glosario si corresponde
+      buildGlossary();
+
+      // 2) Auto-enlaces sólo en el cuerpo de entradas/páginas
+      var postBodies = document.querySelectorAll(".post-body");
+
+      postBodies.forEach(function (post) {
+        var walker = document.createTreeWalker(
+          post,
+          NodeFilter.SHOW_TEXT,
+          null,
+          false
+        );
+
+        var textNodes = [];
+        var node;
+
+        while ((node = walker.nextNode())) {
+          if (!node.nodeValue.trim()) continue;
+
+          var parentEl = node.parentElement;
+          if (!parentEl) continue;
+
+          // ignorar texto dentro de enlaces
+          if (parentEl.closest("a")) continue;
+
+          // ignorar texto dentro de negritas/cursivas si está activado
+          if (autoLinkConfig.ignoreInsideBoldItalic &&
+              parentEl.closest("b, strong, i, em, mark")) {
+            continue;
+          }
+
+          // ignorar texto dentro de contenedores marcados como no-autolink
+          if (isInsideIgnoredSelector(parentEl)) continue;
+
+          // sólo trabajar en párrafos, listas o citas
+          if (!parentEl.closest("p, li, blockquote")) continue;
+
+          textNodes.push(node);
+        }
+
+        textNodes.forEach(function (textNode) {
+          var text = textNode.nodeValue;
+          var parent = textNode.parentNode;
+          var frag = document.createDocumentFragment();
+          var index = 0;
+
+          function findNextMatch(fromIndex) {
+            var best = null;
+            var textSlice, regex, m;
+
+            autoLinks.forEach(function (item) {
+              // si solo queremos la primera aparición global de este concepto
+              if (autoLinkConfig.firstOccurrenceOnlyPerWord && usedWords[item.key]) {
+                return;
+              }
+
+              item.words.forEach(function (w) {
+                // si sólo queremos la primera aparición de esa forma concreta
+                if (autoLinkConfig.firstOccurrenceOnlyPerWord && usedWords[w]) {
+                  return;
+                }
+
+                textSlice = text.slice(fromIndex);
+                regex = new RegExp("\\b" + escapeRegExp(w) + "\\b", "g");
+
+                while ((m = regex.exec(textSlice))) {
+                  var absIndex = fromIndex + m.index;
+
+                  // ignorar palabras entre comillas, si la opción está activa
+                  if (isQuoted(absIndex, w, text)) {
+                    continue;
+                  }
+
+                  if (!best || absIndex < best.index) {
+                    best = {
+                      index: absIndex,
+                      word: w,
+                      url: item.url,
+                      key: item.key,
+                      tooltip: item.tooltip
+                    };
+                  }
+                  break; // sólo necesitamos la primera coincidencia válida de esta palabra
+                }
+              });
+            });
+
+            return best;
+          }
+
+          while (index < text.length) {
+            var match = findNextMatch(index);
+
+            if (!match) {
+              frag.appendChild(document.createTextNode(text.slice(index)));
+              break;
+            }
+
+            if (match.index > index) {
+              frag.appendChild(
+                document.createTextNode(text.slice(index, match.index))
+              );
+            }
+
+            var a = document.createElement("a");
+            a.href = match.url;
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            a.textContent = match.word;
+
+            if (autoLinkConfig.enableTooltips) {
+              var t = match.tooltip || ("Entrada relacionada: " + match.word + " (en construcción).");
+              a.setAttribute("data-tooltip", t);
+              a.classList.add("auto-tooltip");
+            }
+
+            frag.appendChild(a);
+
+            // marcar como usada si la opción está activada
+            if (autoLinkConfig.firstOccurrenceOnlyPerWord) {
+              usedWords[match.key] = true;
+              usedWords[match.word] = true;
+            }
+
+            index = match.index + match.word.length;
+          }
+
+          parent.replaceChild(frag, textNode);
+        });
+      });
+    });
+
+  //]]>
+  </script>
+</b:if>

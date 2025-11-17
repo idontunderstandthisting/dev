@@ -1,0 +1,179 @@
+<!-- GADGET: Buscar (estilo "BUSCAR" del tema, panel desplegable hacia abajo) -->
+<style>
+/* Botón "BUSCAR" mimetizado con el tema */
+.pg-search-trigger{
+  position:absolute; right:24px; top:18px; z-index:1001;
+  background:transparent; border:none; cursor:pointer;
+  color:#ff5757; text-transform:uppercase; font-weight:700; letter-spacing:.06em;
+  font-size:.9rem; padding:4px 0;
+}
+.pg-search-trigger:focus{outline:1px dashed #ff5757; outline-offset:2px}
+
+/* Contenedor del panel (justo debajo del header) */
+#pg-search-panel{
+  background: var(--bg, #0e0e0f);
+  border-top: 1px solid rgba(255,255,255,.06);
+  border-bottom: 1px solid rgba(255,255,255,.06);
+  overflow: hidden; max-height:0; transition: max-height .25s ease;
+}
+#pg-search-panel.open{ max-height: 70vh; } /* despliegue vertical */
+
+/* Interior del panel */
+.pg-search-wrap{ max-width:980px; margin:12px auto; padding:0 12px 12px }
+.pg-search{ display:flex; gap:.5em; align-items:center }
+.pg-search input{
+  flex:1; height:44px; padding:0 .9em; border-radius:10px;
+  border:1px solid rgba(255,255,255,.18);
+  background:rgba(255,255,255,.06); color:#e9e9e9; font-size:1rem;
+}
+.pg-search input::placeholder{ color:#bdbdbd }
+.pg-search button{
+  height:44px; padding:0 1em; border-radius:10px;
+  border:1px solid #ff5757; background:transparent; color:#ff5757; cursor:pointer;
+  font-weight:600;
+}
+.pg-search button:hover{ background:#ff5757; color:#fff }
+
+.pg-search-results{ max-width:980px; margin:8px auto 18px; padding:0 12px }
+.pg-s-item{
+  padding:.7em .8em; border-radius:10px;
+  border:1px solid rgba(255,255,255,.06);
+  background:rgba(255,255,255,.04); margin:.5em 0
+}
+.pg-s-item a{ color:#fff; text-decoration:none; font-weight:600 }
+.pg-s-item p{ margin:.25em 0 0; color:#bdbdbd; font-size:.95em }
+
+@media (max-width: 720px){
+  .pg-search-trigger{ right:16px; top:16px; font-size:.85rem }
+  .pg-search{ gap:.4em }
+  .pg-search button{ padding:0 .8em }
+}
+</style>
+
+<!-- Panel (se inyecta bajo el header) -->
+<div id="pg-search-panel" aria-hidden="true">
+  <div class="pg-search-wrap">
+    <div class="pg-search">
+      <input id="pg-q" type="search" placeholder="Buscar por título o contenido…" autocomplete="off" />
+      <button id="pg-btn" type="button">Buscar</button>
+    </div>
+    <div id="pg-results" class="pg-search-results"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  // 1) Insertar el botón "BUSCAR" igual que el del tema y reubicar panel bajo el header
+  const header = document.querySelector('.centered-top-container') || document.querySelector('header');
+  const panel  = document.getElementById('pg-search-panel');
+  if(!header || !panel) return;
+  header.style.position = header.style.position || 'sticky'; // asegura contexto para posicionar el trigger
+  const trigger = document.createElement('button');
+  trigger.className = 'pg-search-trigger';
+  trigger.type = 'button';
+  trigger.textContent = 'BUSCAR';
+  trigger.setAttribute('aria-expanded','false');
+  trigger.setAttribute('aria-controls','pg-search-panel');
+  header.appendChild(trigger);
+  header.insertAdjacentElement('afterend', panel);
+
+  // 2) Apertura/cierre (despliegue vertical) + accesibilidad
+  const $q   = document.getElementById('pg-q');
+  const $btn = document.getElementById('pg-btn');
+  function openPanel(){
+    panel.classList.add('open'); panel.setAttribute('aria-hidden','false');
+    trigger.setAttribute('aria-expanded','true');
+    setTimeout(()=> $q && $q.focus(), 80);
+  }
+  function closePanel(){
+    panel.classList.remove('open'); panel.setAttribute('aria-hidden','true');
+    trigger.setAttribute('aria-expanded','false');
+  }
+  trigger.addEventListener('click', ()=>{
+    panel.classList.contains('open') ? closePanel() : openPanel();
+  });
+  document.addEventListener('keydown', e=>{
+    if(e.key==='Escape' && panel.classList.contains('open')) closePanel();
+  });
+  document.addEventListener('click', e=>{
+    if(panel.classList.contains('open')){
+      const inside = panel.contains(e.target) || trigger.contains(e.target);
+      if(!inside) closePanel();
+    }
+  });
+
+  // 3) Motor de búsqueda (con caché local)
+  const BASE=location.origin, MAX=150, CAP=1000, KEY='pg:searchCache', TTL=1000*60*60*6; // 6h
+  async function loadAll(){
+    try{
+      const c = JSON.parse(localStorage.getItem(KEY)||'null');
+      if(c && (Date.now()-c.ts) < TTL) return c.data;
+    }catch(_){}
+    let start=1, all=[], stop=false;
+    async function batch(i){
+      const r=await fetch(`${BASE}/feeds/posts/summary?alt=json&max-results=${MAX}&start-index=${i}`);
+      const d=await r.json(); const entries=(d.feed&&d.feed.entry)||[];
+      all=all.concat(entries); if(entries.length<MAX||all.length>=CAP) stop=true;
+    }
+    while(!stop){ await batch(start); start+=MAX; }
+    try{ localStorage.setItem(KEY, JSON.stringify({ts:Date.now(), data:all})); }catch(_){}
+    return all;
+  }
+  function normalize(t){ return (t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); }
+  function search(data,q){
+    const nq=normalize(q); const res=[];
+    data.forEach(e=>{
+      const title=e.title?.$t||'';
+      const link=(e.link||[]).find(l=>l.rel==='alternate')?.href;
+      const text=(e.summary?.$t || e.content?.$t || '').replace(/<[^>]+>/g,' ');
+      if((normalize(title)+' '+normalize(text)).includes(nq)) res.push({title,link,text});
+    });
+    return res.slice(0,30);
+  }
+  function render(list){
+    const out=document.getElementById('pg-results');
+    if(!list.length){ out.innerHTML='<p style="color:#bdbdbd">Sin resultados.</p>'; return; }
+    out.innerHTML = list.map(it=>{
+      const snip=(it.text||'').trim().split(/\s+/).slice(0,28).join(' ')+'…';
+      return `<div class="pg-s-item"><a href="${it.link}">${it.title}</a><p>${snip}</p></div>`;
+    }).join('');
+  }
+  let DATA=null;
+  $btn.addEventListener('click', async ()=>{
+    const q = ($q.value||'').trim(); if(!q) return;
+    if(!DATA){ $btn.textContent='Cargando…'; DATA=await loadAll(); $btn.textContent='Buscar'; }
+    render(search(DATA, q));
+  });
+  $q.addEventListener('keydown', e=>{ if(e.key==='Enter') $btn.click(); });
+
+  // 4) Evita duplicados si ya existía otro gadget de buscador
+  document.querySelectorAll('.pg-search-wrap').forEach((w,i)=>{ if(i>0) w.parentElement.remove(); });
+})();
+</script>
+<style>
+/* 1) Ocultar el botón BUSCAR nativo del tema Soho */
+.centered-top .search, 
+.centered-top .search-expand, 
+.centered-top .search-expand-text { 
+  display: none !important; 
+}
+
+/* 2) Asegurar referencia del posicionamiento y alinear nuestro trigger */
+.centered-top-container { position: relative; } /* referencia para absolute */
+.pg-search-trigger{
+  right: 28px;   /* margen derecho coherente con el tema */
+  top: 22px;     /* altura del texto en desktop */
+  z-index: 1001; /* por encima de la imagen/hero */
+}
+
+/* Ajustes responsivos (afina si lo ves 2–3 px corrido) */
+@media (max-width: 1200px){
+  .pg-search-trigger{ right: 24px; top: 20px; }
+}
+@media (max-width: 980px){
+  .pg-search-trigger{ right: 18px; top: 18px; font-size: .88rem; }
+}
+@media (max-width: 680px){
+  .pg-search-trigger{ right: 16px; top: 16px; font-size: .85rem; }
+}
+</style>
